@@ -3,18 +3,20 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build:css": "tailwindcss -i styles/app.css -o static/app.css --minify",
-    "build:js": "bun build web/src/main.ts --outfile static/app.js --target browser --minify && bun build web/src/pip.ts --outfile static/pip.js --target browser --minify",
-    "build": "bun run build:css && bun run build:js",
+    "build:css": "node init && tailwindcss -i styles/app.css -o static/app.css --minify",
+    "build:js": "node init && bun build web/src/main.ts --outfile static/app.js --target browser --minify && bun build web/src/pip.ts --outfile static/pip.js --target browser --minify",
+    "build": "node init && bun run build:css && bun run build:js",
     "watch:css": "tailwindcss -i styles/app.css -o static/app.css --watch",
     "watch:js": "bun build web/src/main.ts --outfile static/app.js --target browser --watch",
-    "dev": "bun run build:css && bun build web/src/main.ts --outfile static/app.js --target browser --watch",
+    "dev": "node init && bun run build:css && bun build web/src/main.ts --outfile static/app.js --target browser --watch",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.1.13",
     "@types/bun": "^1.4.2",
     "daisyui": "^5.1.7",
+    "dotenv": "^8.2.0",
+    "node-fetch": "^3.3.2",
     "tailwindcss": "^4.1.13",
     "typescript": "^7.0.2"
   }
